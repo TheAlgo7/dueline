@@ -1,10 +1,11 @@
-"""README screenshots and hero banner, from the real app with sample data.
+"""README screenshots, from the real app with sample data.
 
   firebase emulators:start --only auth,firestore --project dueline-app
   VITE_EMULATORS=1 npx vite
   python scripts/readme-shots.py
 
-Writes docs/readme/{due,pay,calendar,add,hero}.png. The data is an invented
+Writes docs/readme/src/assets/{due,pay,calendar,add}.png; the README Kit
+(Work/Playbooks/README Kit/render.py) then draws docs/readme/*.webp from them. The data is an invented
 household (a landlord, a parking attendant, a phone bill); nothing real.
 """
 import datetime as dt
@@ -12,7 +13,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE = 'http://localhost:5173'
-OUT = Path('docs/readme')
+OUT = Path('docs/readme/src/assets')
 OUT.mkdir(parents=True, exist_ok=True)
 T = dt.date.today()
 D = lambda n: (T + dt.timedelta(days=n)).isoformat()
@@ -89,38 +90,5 @@ with sync_playwright() as p:
     page.screenshot(path=str(OUT / 'add.png'))
     ctx.close()
 
-    # Hero: the mark, the promise, and three real screens.
-    import base64
-    root = Path('.').resolve().as_posix()
-    img = lambda n: 'data:image/png;base64,' + base64.b64encode((OUT / n).read_bytes()).decode()
-    hero = f'''<html><head><style>
-@font-face {{ font-family: Inter; src: url('file:///{root}/src/assets/fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; }}
-@font-face {{ font-family: Inter; src: url('file:///{root}/src/assets/fonts/inter-extra.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+20B9; }}
-body {{ margin: 0; width: 1600px; height: 820px; background: #090807; font-family: Inter; color: #f5f3ef; overflow: hidden; position: relative; }}
-.glow {{ position: absolute; right: -120px; top: -160px; width: 900px; height: 900px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255,189,74,0.16), rgba(255,189,74,0)); }}
-.copy {{ position: absolute; left: 110px; top: 190px; width: 660px; }}
-.wm {{ display: flex; align-items: center; gap: 18px; font-size: 44px; font-weight: 680; letter-spacing: -0.03em; }}
-h1 {{ margin: 64px 0 0; font-size: 70px; line-height: 1.02; font-weight: 680; letter-spacing: -0.045em; font-variation-settings: 'opsz' 32; }}
-h1 em {{ font-style: normal; color: #ffbd4a; }}
-p {{ margin: 28px 0 0; font-size: 25px; line-height: 1.45; color: #b9b4ab; max-width: 30ch; }}
-.phone {{ position: absolute; width: 300px; border-radius: 38px; overflow: hidden; border: 1px solid rgba(255,255,255,0.10);
-  box-shadow: 0 40px 90px -30px rgba(0,0,0,0.9); background: #090807; }}
-.phone img {{ display: block; width: 100%; }}
-.a {{ left: 800px; top: 120px; transform: rotate(-4deg); }}
-.b {{ left: 1040px; top: 70px; z-index: 2; }}
-.c {{ left: 1280px; top: 140px; transform: rotate(4deg); }}
-</style></head><body><div class="glow"></div>
-<div class="copy"><div class="wm"><svg width="60" height="60" viewBox="0 0 512 512"><circle cx="226" cy="300" r="96" fill="#ffbd4a"/><rect x="336" y="104" width="54" height="292" rx="27" fill="#f5f3ef"/></svg>Dueline</div>
-<h1>Everything you need to pay, <em>on one line.</em></h1>
-<p>Bills, cards, subscriptions and the people you pay by UPI.</p></div>
-<div class="phone a"><img src="{img('calendar.png')}"></div>
-<div class="phone b"><img src="{img('due.png')}"></div>
-<div class="phone c"><img src="{img('pay.png')}"></div>
-</body></html>'''
-    pg = b.new_page(viewport={'width': 1600, 'height': 820})
-    pg.set_content(hero)
-    pg.wait_for_timeout(800)
-    pg.screenshot(path=str(OUT / 'hero.png'))
     b.close()
 print('written:', sorted(x.name for x in OUT.iterdir()))

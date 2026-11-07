@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/readme/hero.png" alt="Dueline: everything you need to pay, on one line" width="100%">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/readme/hero-mobile.webp">
+    <img src="docs/readme/hero.webp" alt="Dueline: every payment, one line. The Calendar, the Due screen and a UPI payment on three phones" width="100%">
+  </picture>
 </p>
 
 <p align="center">
@@ -8,20 +11,15 @@
 </p>
 
 <p align="center">
-  <a href="https://dueline-app.web.app"><strong>Open Dueline</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#features">Features</a>
-  &nbsp;·&nbsp;
-  <a href="#how-it-works">How it works</a>
-  &nbsp;·&nbsp;
-  <a href="#run-it-locally">Run it locally</a>
+  <a href="https://dueline-app.web.app"><img alt="Dueline: Open the app" src="https://img.shields.io/badge/Dueline-Open%20the%20app-c98a12?style=for-the-badge"></a>
 </p>
 
 <p align="center">
-  <img alt="Installable PWA" src="https://img.shields.io/badge/PWA-installable-ffbd4a?style=flat-square">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square">
-  <img alt="Firebase" src="https://img.shields.io/badge/Firebase-Spark-ffa000?style=flat-square">
-  <img alt="Running cost" src="https://img.shields.io/badge/running%20cost-%E2%82%B90-70d79a?style=flat-square">
+  <a href="#what-it-looks-like">What it looks like</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#run-it-locally">Run it locally</a> ·
+  <a href="#privacy-and-security">Privacy</a>
 </p>
 
 ## Why Dueline
@@ -32,16 +30,29 @@ A credit-card bill, the parking attendant you pay by UPI, a Netflix subscription
 
 Dueline never moves money. It hands you to your own UPI app, bank or biller, then asks whether it went through.
 
-## Screenshots
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/readme/due.png" width="200" alt="The Due screen"><br><sub>What needs you this week</sub></td>
-    <td align="center"><img src="docs/readme/pay.png" width="200" alt="Paying by UPI"><br><sub>UPI with the amount filled in</sub></td>
-    <td align="center"><img src="docs/readme/calendar.png" width="200" alt="The calendar"><br><sub>Every due date at a glance</sub></td>
-    <td align="center"><img src="docs/readme/add.png" width="200" alt="Adding a payment"><br><sub>One sheet to add anything</sub></td>
-  </tr>
-</table>
+## What it looks like
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/readme/due-mobile.webp">
+  <img src="docs/readme/due.webp" alt="Needs you, or handled: the headline number of what needs you this week, with AutoPay apart, beside the Due screen" width="100%">
+</picture>
+
+**Needs you, or handled.** The headline number is only what needs you in the next 7 days. AutoPays sit in their own quieter colour, and an AutoPay date that passes is asked about, never assumed paid.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/readme/pay-mobile.webp">
+  <img src="docs/readme/pay.webp" alt="Pay in one tap: paying the parking attendant by UPI with a QR code, and the sheet for adding a payment" width="100%">
+</picture>
+
+**Pay in one tap.** UPI opens your UPI app with the payee and amount filled in, a laptop shows a QR code, bills open the biller's page. One sheet adds anything: rent, someone you pay, a subscription.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/readme/calendar-mobile.webp">
+  <img src="docs/readme/calendar.webp" alt="Every date, at a glance: the month's totals beside the Calendar screen" width="100%">
+</picture>
+
+**Every date, at a glance.** The month in the state colours, with what is due, what is paid and what still needs you.
 
 ## Features
 
@@ -49,12 +60,18 @@ Dueline never moves money. It hands you to your own UPI app, bank or biller, the
 - **Expected is not confirmed.** When an AutoPay date passes, Dueline asks whether it went through. If a week goes by without an answer it stops asking and marks it assumed, never paid: assumed AutoPays stay out of paid totals and history, and one tap still confirms or flags them.
 - **Pay in one tap.** UPI opens your UPI app with the payee and amount filled in, a laptop shows a QR code, bills open the biller's page, cash is one tap to mark paid.
 - **Real Indian schedules.** Monthly (including the last day of the month), quarterly, yearly, every N days for 28-day recharges, and EMIs that end after a set number of payments.
+- **Works offline.** An installable PWA with a local-first cache: add, pay and undo on a train, and it syncs later.
+- **Private by design.** No bank logins, no card numbers, no UPI PIN. Your data is yours: export it, import it into another account, or delete it completely.
+
+<details>
+<summary><strong>Everything else it does</strong></summary>
+
 - **Bills that change.** Card and electricity bills carry an estimate until the real amount arrives.
 - **Calm reminders.** A morning reminder, an evening nudge only if something due today is still unpaid, a few overdue nudges, then quiet. Three or more at once arrive as one notification.
-- **Works offline.** An installable PWA with a local-first cache: add, pay and undo on a train, and it syncs later.
 - **Recognisable at a glance.** Spotify, Claude, Netflix, Jio and thirty-odd other services show their own mark, drawn in Dueline's state colours and bundled with the app, so no icon service learns what you subscribe to. Everyday payments get a matching icon from the words people use for them: parking, the maid, doodh wala, tuition, the gas cylinder.
-- **Private by design.** No bank logins, no card numbers, no UPI PIN. Your data is yours: export it, import it into another account, or delete it completely.
 - **Sign in your way.** Google first, or email. Or start as a guest and save to an account later without losing anything.
+
+</details>
 
 ## How it works
 
@@ -73,6 +90,7 @@ flowchart LR
 - **No service-account key.** The server signs in as a single restricted account that the Firestore rules allow to read schedules and write the reminder log, and nothing else.
 - **Money is integer paise** and due dates are calendar days in the person's timezone.
 
+
 ## Built with
 
 | Layer | Choice |
@@ -83,6 +101,7 @@ flowchart LR
 | Reminders | Vercel Functions in Mumbai, `web-push`, Web Push with VAPID |
 | Hosting | Firebase Hosting |
 | Tests | Vitest, the Firestore emulator, Playwright |
+
 
 ## Run it locally
 
@@ -104,7 +123,9 @@ Open http://localhost:5173 and choose **Try it without an account**.
 
 The app is wired to the author's Firebase project. To run your own copy, change the web config in `src/lib/firebase.ts`, the reminder account's uid in `firestore.rules`, and `API_BASE` for your own deployment of the API.
 
-## Tests
+
+<details>
+<summary><strong>Tests</strong></summary>
 
 | Command | What it covers |
 |---|---|
@@ -116,7 +137,10 @@ The app is wired to the author's Firebase project. To run your own copy, change 
 
 The browser scripts need Python with Playwright and a running dev server and emulators.
 
-## Project structure
+</details>
+
+<details>
+<summary><strong>Project structure</strong></summary>
 
 ```text
 src/
@@ -130,9 +154,13 @@ server/        reminder tick and test push (bundled into api/ with esbuild)
 api/           generated Vercel functions; edit server/, never api/
 tests/         engine and security-rule tests
 scripts/       browser checks, icon and screenshot rendering
+docs/readme/   the pictures on this page; src/readme.js lays them out for The Algothrim's README Kit
 ```
 
-## Deploy
+</details>
+
+<details>
+<summary><strong>Deploy</strong></summary>
 
 ```bash
 npm run deploy:web     # build and publish to Firebase Hosting
@@ -148,12 +176,15 @@ Every API response carries an `x-dueline-api` header with a hash of the server's
 curl -s -D - -o /dev/null https://dueline-api.vercel.app/api/tick | grep -i x-dueline-api
 ```
 
+</details>
+
 ## Privacy and security
 
 - Every document lives under its owner's account, and the Firestore rules let no one else read it.
 - Dueline stores no card numbers, bank credentials or UPI PINs, only what you type, like "HDFC ••4821".
 - Pushes carry only what the notification shows.
 - Export gives you everything as JSON; deleting your account removes every record, then the login.
+
 
 ## Licence
 
