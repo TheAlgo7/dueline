@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="add" android:enabled="true" android:icon="@drawable/sc_add" android:shortcutShortLabel="@string/sc_add">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.thealgothrim.dueline.debug" android:targetClass="com.thealgothrim.dueline.MainActivity" android:data="dueline://s/add">
+      <extra android:name="do" android:value="add"/>
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="pay" android:enabled="true" android:icon="@drawable/sc_pay" android:shortcutShortLabel="@string/sc_pay">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.thealgothrim.dueline.debug" android:targetClass="com.thealgothrim.dueline.MainActivity" android:data="dueline://s/payees">
+      <extra android:name="do" android:value="payees"/>
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="calendar" android:enabled="true" android:icon="@drawable/sc_calendar" android:shortcutShortLabel="@string/sc_calendar">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.thealgothrim.dueline.debug" android:targetClass="com.thealgothrim.dueline.MainActivity" android:data="dueline://s/calendar">
+      <extra android:name="do" android:value="calendar"/>
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="search" android:enabled="true" android:icon="@drawable/sc_search" android:shortcutShortLabel="@string/sc_search">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.thealgothrim.dueline.debug" android:targetClass="com.thealgothrim.dueline.MainActivity" android:data="dueline://s/search">
+      <extra android:name="do" android:value="search"/>
+    </intent>
+  </shortcut>
+</shortcuts>

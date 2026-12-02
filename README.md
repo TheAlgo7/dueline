@@ -89,6 +89,7 @@ flowchart LR
 - **Reminders for ₹0.** Vercel's free plan allows many cron jobs but runs each once a day, so 24 of them, one per hour, make an hourly reminder tick. Each notice is claimed with a create-only record before it is sent, so a retried tick never sends twice. If the push reaches no device, the claim is released and the next hour tries again.
 - **No service-account key.** The server signs in as a single restricted account that the Firestore rules allow to read schedules and write the reminder log, and nothing else.
 - **Money is integer paise** and due dates are calendar days in the person's timezone.
+- **A native Android app on the same data.** `android/` is Kotlin and Jetpack Compose, with the engine ported to `core/` and checked against the same cases. It plans reminders on the phone itself (alarms, so they arrive offline), offers six resizable home-screen widgets you can pay or tick off from, and hands payments to your UPI app. iPhone and desktop keep the web app.
 
 
 ## Built with
@@ -100,6 +101,7 @@ flowchart LR
 | Data | Firebase Authentication and Firestore with offline persistence |
 | Reminders | Vercel Functions in Mumbai, `web-push`, Web Push with VAPID |
 | Hosting | Firebase Hosting |
+| Android | Kotlin, Jetpack Compose, Glance widgets, WorkManager and AlarmManager, Credential Manager |
 | Tests | Vitest, the Firestore emulator, Playwright |
 
 
@@ -136,6 +138,8 @@ The app is wired to the author's Firebase project. To run your own copy, change 
 | `python scripts/redirect-check.py` | Sign-in and account deletion by redirect, as installed apps use them |
 
 The browser scripts need Python with Playwright and a running dev server and emulators.
+
+For the Android app, `cd android` and run `./gradlew :app:testDebugUnitTest` for the engine tests or `./gradlew :app:installDebug` to put a debug copy (its own package, beside the Play one) on a phone.
 
 </details>
 
