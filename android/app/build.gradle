@@ -58,6 +58,8 @@ android {
         release {
             minifyEnabled true
             shrinkResources true
+            // Ships the native libraries' symbols, so Play can read crashes in them.
+            ndk { debugSymbolLevel "SYMBOL_TABLE" }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             resValue "string", "app_name", "Dueline"
             if (props.getProperty("uploadStoreFile")) signingConfig signingConfigs.upload
